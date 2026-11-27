@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#100c22" />
+        <stop offset="0.55" stop-color="#1d1439" />
+        <stop offset="1" stop-color="#321d54" />
+    </linearGradient>
+    <radialGradient id="halo">
+        <stop offset="0" stop-color="#5c3fb0" stop-opacity="0.85" />
+        <stop offset="0.55" stop-color="#3a2676" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#160f2b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="stage" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#39e6d1" stop-opacity="0" />
+        <stop offset="0.5" stop-color="#39e6d1" stop-opacity="0.9" />
+        <stop offset="1" stop-color="#ff5fa2" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#39e6d1" />
+        <stop offset="0.5" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#ff5fa2" />
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="6" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="16" />
+    </filter>
+</defs>
+<rect width="1024" height="1024" rx="220" fill="url(#bg)" />
+<circle cx="512" cy="470" r="400" fill="url(#halo)" />
+<g opacity="0.75"><rect x="210" y="837.4275241761128" width="24.709090909090907" height="62.572475823887224" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="264.9090909090909" y="826.0205716328667" width="24.709090909090907" height="73.97942836713337" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="319.8181818181818" y="825.3214427956005" width="24.709090909090907" height="74.67855720439947" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="374.72727272727275" y="838.3068108163488" width="24.709090909090907" height="61.693189183651214" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="429.6363636363636" y="816.3813899638675" width="24.709090909090907" height="83.61861003613247" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="484.5454545454545" y="852.8968031719908" width="24.709090909090907" height="47.10319682800918" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="539.4545454545455" y="811.201017505811" width="24.709090909090907" height="88.79898249418895" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="594.3636363636364" y="868.8217204668744" width="24.709090909090907" height="31.178279533125643" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="649.2727272727273" y="810.1243208788692" width="24.709090909090907" height="89.87567912113079" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="704.1818181818181" y="860.9759093734261" width="24.709090909090907" height="39.024090626573816" rx="12.08" fill="#39e6d1" filter="url(#glow)" /><rect x="759.090909090909" y="813.2227966311582" width="24.709090909090907" height="86.77720336884181" rx="12.08" fill="#39e6d1" filter="url(#glow)" /></g>
+<path d="M330 380a182 182 0 0 1 364 0" fill="none" stroke="#bcd0ff" stroke-width="18" stroke-linecap="round" />
+<rect x="286" y="374" width="52" height="96" rx="24" fill="#bcd0ff" stroke="#171029" stroke-width="8" />
+<rect x="686" y="374" width="52" height="96" rx="24" fill="#bcd0ff" stroke="#171029" stroke-width="8" />
+<g transform="translate(232 250) rotate(0) scale(5.6)">
+        <path d="M24 76C6 74 5 58 15 56c6-1 10 4 10 10" fill="none" stroke="#ffc98a" stroke-width="9" stroke-linecap="round" />
+        <ellipse cx="50" cy="72" rx="25" ry="24" fill="#ffc98a" stroke="#171029" stroke-width="3" />
+        <path d="M30 31 26 8l22 14z" fill="#ffd9a4" stroke="#171029" stroke-width="3" stroke-linejoin="round" />
+        <path d="M70 31 74 8 52 22z" fill="#ffd9a4" stroke="#171029" stroke-width="3" stroke-linejoin="round" />
+        <circle cx="50" cy="43" r="28" fill="#ffd9a4" stroke="#171029" stroke-width="3" />
+        <ellipse cx="40" cy="45" rx="4.5" ry="6" fill="#171029" /><ellipse cx="60" cy="45" rx="4.5" ry="6" fill="#171029" />
+        <path d="M44 57q6 6 12 0" fill="none" stroke="#171029" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M26 55 12 52M26 61 12 63M74 55 88 52M74 61 88 63" stroke="#171029" stroke-width="2" stroke-linecap="round" /></g>
+
+<g transform="translate(790 250) scale(1.6)" fill="#ff5fa2" filter="url(#glow)" opacity="0.9">
+    <ellipse cx="0" cy="20" rx="8" ry="6" transform="rotate(-20 0 20)" />
+    <path d="M7 19 V0 H12 V16 Z" />
+    <path d="M7 1 Q18 0 18 9" fill="none" stroke="#ff5fa2" stroke-width="3" />
+</g>
+
+<g transform="translate(180 300) scale(1.2)" fill="#39e6d1" filter="url(#glow)" opacity="0.9">
+    <ellipse cx="0" cy="20" rx="8" ry="6" transform="rotate(-20 0 20)" />
+    <path d="M7 19 V0 H12 V16 Z" />
+    <path d="M7 1 Q18 0 18 9" fill="none" stroke="#39e6d1" stroke-width="3" />
+</g>
+<text x="512" y="950" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" letter-spacing="12" fill="url(#title)">PULSESYNC</text></svg>

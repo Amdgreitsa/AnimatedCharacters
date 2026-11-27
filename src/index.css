@@ -1,0 +1,599 @@
+.as-root {
+    position: fixed;
+    z-index: 2147483000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transform: translate(-50%, -50%) scale(var(--as-scale, 1));
+    transform-origin: center center;
+    pointer-events: none;
+    user-select: none;
+    font-family: var(--yum-font-family, system-ui, sans-serif);
+}
+
+.as-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    max-width: 92vw;
+}
+
+.as-character {
+    --as-main: #ffb86b;
+    --as-accent: #fff0d6;
+    --as-dark: #c9742d;
+    --as-glow-color: rgba(255, 184, 107, 0.8);
+    --as-glow-size: 6px;
+    --as-flash: 0;
+    --as-white-flash: 0;
+    position: relative;
+    width: 108px;
+    height: 124px;
+    animation: as-bob calc(0.42s + var(--as-delay)) ease-in-out infinite alternate;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.35))
+        drop-shadow(0 0 var(--as-glow-size) var(--as-glow-color));
+}
+
+.as-character::before,
+.as-character::after {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.as-character::before {
+    background: radial-gradient(circle, var(--as-glow-color) 0%, transparent 68%);
+    opacity: var(--as-flash);
+}
+
+.as-character::after {
+    background: radial-gradient(circle, #fff 0%, transparent 62%);
+    opacity: var(--as-white-flash);
+}
+
+.as-character--robot {
+    --as-main: #9fd8ff;
+    --as-accent: #d9f2ff;
+    --as-dark: #4a86b8;
+    --as-glow-color: rgba(159, 216, 255, 0.8);
+}
+
+.as-character--dino {
+    --as-main: #7bd88f;
+    --as-accent: #d5f7c8;
+    --as-dark: #3f9c62;
+    --as-glow-color: rgba(123, 216, 143, 0.8);
+}
+
+.as-character--claude {
+    --as-main: #d97757;
+    --as-accent: #ffdec9;
+    --as-dark: #9e4a31;
+    --as-glow-color: rgba(217, 119, 87, 0.85);
+}
+
+.as-character--among {
+    --as-main: #e8483f;
+    --as-accent: #a8e0ff;
+    --as-dark: #8f231f;
+    --as-glow-color: rgba(232, 72, 63, 0.8);
+}
+
+.as-character--creeper {
+    --as-main: #5ecb5e;
+    --as-accent: #a8e6a3;
+    --as-dark: #2f7a34;
+    --as-glow-color: rgba(94, 203, 94, 0.8);
+}
+
+.as-character--ghost {
+    --as-main: #ff6b8b;
+    --as-accent: #fff0d6;
+    --as-dark: #b23a57;
+    --as-glow-color: rgba(255, 107, 139, 0.8);
+}
+
+.as-character--panda {
+    --as-main: #f7f7f7;
+    --as-accent: #ffe3ef;
+    --as-dark: #262733;
+    --as-glow-color: rgba(255, 255, 255, 0.7);
+}
+
+.as-character--duck {
+    --as-main: #ffd85e;
+    --as-accent: #fff0b3;
+    --as-dark: #b88b1e;
+    --as-glow-color: rgba(255, 216, 94, 0.8);
+}
+
+.as-character--penguin {
+    --as-main: #2b2b35;
+    --as-accent: #ffffff;
+    --as-dark: #15151c;
+    --as-glow-color: rgba(140, 190, 255, 0.75);
+}
+
+.as-character--bee {
+    --as-main: #ffca3a;
+    --as-accent: #e6f4ff;
+    --as-dark: #7a5a12;
+    --as-glow-color: rgba(255, 202, 58, 0.8);
+}
+
+.as-character--mushroom {
+    --as-main: #e8483f;
+    --as-accent: #ffe0bd;
+    --as-dark: #8f231f;
+    --as-glow-color: rgba(232, 72, 63, 0.8);
+}
+
+.as-character__shadow {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 1px;
+    z-index: 1;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.32);
+    animation: as-shadow 0.42s ease-in-out infinite alternate;
+}
+
+.as-character__body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% 82%;
+    animation: as-dance 0.38s ease-in-out infinite alternate;
+}
+
+.as-fur,
+.as-metal,
+.as-metal--body,
+.as-dino,
+.as-dino--head {
+    fill: var(--as-main);
+    stroke: var(--as-dark);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.as-fur--dark {
+    fill: var(--as-dark);
+}
+
+.as-fur--light {
+    fill: var(--as-accent);
+    stroke: none;
+}
+
+.as-fur--head {
+    fill: var(--as-main);
+}
+
+.as-ear-inner,
+.as-muzzle,
+.as-belly,
+.as-dino-snout {
+    fill: var(--as-accent);
+    stroke: none;
+}
+
+.as-eye-white {
+    fill: #fff;
+    stroke: #2b2b35;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.as-eye {
+    fill: #262733;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.as-nose,
+.as-nostril {
+    fill: #262733;
+    stroke: none;
+}
+
+.as-mouth {
+    fill: #7d3340;
+    stroke: #4b2430;
+    stroke-width: 1.2;
+}
+
+.as-whisker,
+.as-arm,
+.as-tail,
+.as-antenna,
+.as-robot-mouth,
+.as-robot-leg,
+.as-dino-leg,
+.as-dino-tail {
+    fill: none;
+    stroke: var(--as-dark);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.as-arm {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-wave 0.3s ease-in-out infinite alternate;
+}
+
+.as-arm--right {
+    animation-delay: 0.15s;
+}
+
+.as-tail,
+.as-dino-tail {
+    animation: as-tail 0.5s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: left center;
+}
+
+.as-tail {
+    stroke: var(--as-dark);
+    stroke-width: 6;
+}
+
+.as-screen {
+    fill: #22313f;
+    stroke: var(--as-dark);
+    stroke-width: 2;
+}
+
+.as-led {
+    fill: #ff6b6b;
+    filter: drop-shadow(0 0 3px #ff6b6b);
+}
+
+.as-led:nth-of-type(2) {
+    fill: #63e6be;
+    filter: drop-shadow(0 0 3px #63e6be);
+}
+
+.as-antenna-tip {
+    fill: #ff6b6b;
+    stroke: var(--as-dark);
+    stroke-width: 2;
+}
+
+.as-belly {
+    fill: var(--as-accent);
+}
+
+.as-spikes {
+    fill: var(--as-dark);
+}
+
+.as-among-body,
+.as-creeper-body,
+.as-creeper-head,
+.as-creeper-arm,
+.as-creeper-leg,
+.as-ghost-body,
+.as-panda-head,
+.as-panda-body,
+.as-duck-body,
+.as-duck-tail,
+.as-penguin-body,
+.as-bee-body,
+.as-bee-head,
+.as-mushroom-cap,
+.as-mushroom-stem {
+    fill: var(--as-main);
+    stroke: var(--as-dark);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.as-among-body,
+.as-ghost-body,
+.as-panda-head,
+.as-duck-body,
+.as-bee-body,
+.as-mushroom-cap {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: as-squash 0.4s ease-in-out infinite alternate;
+}
+
+.as-among-visor {
+    fill: var(--as-accent);
+    stroke: var(--as-dark);
+    stroke-width: 2;
+}
+
+.as-among-shine {
+    fill: #fff;
+    opacity: 0.7;
+}
+
+.as-among-leg {
+    fill: none;
+    stroke: var(--as-dark);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-wave 0.3s ease-in-out infinite alternate;
+}
+
+.as-among-leg--right {
+    animation-delay: 0.15s;
+}
+
+.as-creeper-face {
+    fill: #262733;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.as-creeper-arm,
+.as-creeper-leg {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-wave 0.28s ease-in-out infinite alternate;
+}
+
+.as-creeper-arm--right,
+.as-creeper-leg--right {
+    animation-delay: 0.14s;
+}
+
+.as-panda-ear,
+.as-panda-patch {
+    fill: var(--as-dark);
+}
+
+.as-panda-eye {
+    fill: #fff;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.as-duck-beak,
+.as-penguin-beak,
+.as-penguin-foot {
+    fill: #ff9f43;
+    stroke: var(--as-dark);
+    stroke-width: 1.5;
+}
+
+.as-duck-wing {
+    fill: var(--as-accent);
+    stroke: var(--as-dark);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-flutter 0.24s ease-in-out infinite alternate;
+}
+
+.as-penguin-wing {
+    fill: var(--as-dark);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-wave 0.32s ease-in-out infinite alternate;
+}
+
+.as-penguin-wing--right {
+    animation-delay: 0.16s;
+}
+
+.as-penguin-belly {
+    fill: var(--as-accent);
+    stroke: none;
+}
+
+.as-bee-wing {
+    fill: var(--as-accent);
+    stroke: var(--as-dark);
+    stroke-width: 1.5;
+    opacity: 0.85;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-flutter 0.16s ease-in-out infinite alternate;
+}
+
+.as-bee-stripe,
+.as-bee-antenna,
+.as-bee-leg {
+    fill: none;
+    stroke: var(--as-dark);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.as-bee-antenna,
+.as-bee-leg {
+    stroke-width: 2.5;
+}
+
+.as-mushroom-spot {
+    fill: var(--as-accent);
+}
+
+.as-claude-mark {
+    fill: var(--as-main);
+    stroke: var(--as-dark);
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-claude-pulse 0.4s ease-in-out infinite alternate;
+}
+
+.as-claude-eye-rect {
+    fill: #262733;
+}
+
+.as-claude-eye-line {
+    fill: none;
+    stroke: #262733;
+    stroke-width: 0.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.as-claude-mouth {
+    fill: #262733;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-claude-mouth 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes as-bob {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-1 * var(--as-jump, 4px))); }
+}
+
+@keyframes as-dance {
+    from { transform: rotate(calc(-1 * var(--as-tilt, 0deg))) scale(0.98); }
+    to { transform: rotate(var(--as-tilt, 0deg)) scale(1.03); }
+}
+
+@keyframes as-wave {
+    from { transform: rotate(-16deg); }
+    to { transform: rotate(18deg); }
+}
+
+@keyframes as-tail {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(12deg); }
+}
+
+@keyframes as-shadow {
+    from { transform: scaleX(1); opacity: 0.32; }
+    to { transform: scaleX(0.78); opacity: 0.18; }
+}
+
+@keyframes as-claude-pulse {
+    from { transform: scale(0.97) rotate(-2deg); }
+    to { transform: scale(1.05) rotate(2deg); }
+}
+
+@keyframes as-claude-mouth {
+    from { transform: scaleY(0.9); }
+    to { transform: scaleY(1.12); }
+}
+
+@keyframes as-squash {
+    from { transform: scaleX(1.02) scaleY(0.97); }
+    to { transform: scaleX(0.98) scaleY(1.03); }
+}
+
+@keyframes as-flutter {
+    from { transform: scaleY(0.86) rotate(-6deg); }
+    to { transform: scaleY(1.06) rotate(6deg); }
+}
+
+.as-modal {
+    width: min(360px, 90vw);
+    padding: 20px;
+    border-radius: 16px;
+    background: #1d2029;
+    color: #f5f5f7;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    font-family: var(--yum-font-family, system-ui, sans-serif);
+}
+
+.as-modal__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.as-modal__hint {
+    margin: 0 0 16px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.as-modal__field {
+    display: block;
+    margin: 0 0 14px;
+}
+
+.as-modal__label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.as-modal__label b {
+    font-variant-numeric: tabular-nums;
+    color: #ffb86b;
+}
+
+.as-modal__field input[type="range"] {
+    width: 100%;
+    accent-color: #ff8a65;
+}
+
+.as-modal__field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: #2a2e3a;
+    color: #fff;
+    font-size: 14px;
+}
+
+.as-modal__check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.as-modal__check input {
+    accent-color: #ff8a65;
+}
+
+.as-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.as-modal__button {
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.as-modal__button--primary {
+    border-color: transparent;
+    background: #ff8a65;
+    color: #1d1410;
+    font-weight: 700;
+}
+
+.as-modal__button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

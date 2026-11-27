@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.pulsesync-dev/
+PulseSync-ExampleAddon/
+
+# Локальные настройки PulseSync и артефакты сборки
+pulsesync.settings.json
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+{
+  "name": "animated-characters",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Анимированные персонажи PulseSync, реагирующие на музыку",
+  "author": "amdgreitsa",
+  "keywords": ["pulsesync", "addon", "characters", "animation", "music", "visual", "effects"],
+  "scripts": {
+    "dev": "node ./scripts/dev-build.mjs",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "sync": "node ./scripts/sync-addon.mjs"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "@pulsesync/addon-sdk": "0.20.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "react": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}
