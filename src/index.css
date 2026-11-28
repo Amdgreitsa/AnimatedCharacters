@@ -134,6 +134,14 @@
     --as-glow-color: rgba(232, 72, 63, 0.8);
 }
 
+.as-character--rocker {
+    --as-main: #a855f7;
+    --as-accent: #ece9f5;
+    --as-dark: #1b1726;
+    --as-skin: #f2c6b4;
+    --as-glow-color: rgba(168, 85, 247, 0.85);
+}
+
 .as-character__shadow {
     position: absolute;
     left: 18%;
@@ -456,6 +464,140 @@
     animation: as-claude-mouth 0.22s ease-in-out infinite alternate;
 }
 
+.as-rocker-hair,
+.as-rocker-hair-dark,
+.as-rocker-skin,
+.as-rocker-shirt,
+.as-rocker-jacket,
+.as-rocker-spike,
+.as-rocker-guitar,
+.as-rocker-guitar-neck {
+    stroke: var(--as-dark);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.as-rocker-hair {
+    fill: var(--as-accent);
+}
+
+.as-rocker-hair-dark {
+    fill: var(--as-dark);
+    stroke: none;
+}
+
+.as-rocker-skin {
+    fill: var(--as-skin);
+}
+
+.as-rocker-limb,
+.as-rocker-jacket-limb,
+.as-rocker-leg {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.as-rocker-limb {
+    stroke: var(--as-skin);
+    stroke-width: 9;
+}
+
+.as-rocker-jacket-limb {
+    stroke: var(--as-main);
+    stroke-width: 12;
+}
+
+.as-rocker-leg {
+    stroke: var(--as-dark);
+    stroke-width: 11;
+}
+
+.as-rocker-shirt {
+    fill: var(--as-dark);
+}
+
+.as-rocker-jacket,
+.as-rocker-guitar {
+    fill: var(--as-main);
+}
+
+.as-rocker-guitar-neck {
+    fill: var(--as-dark);
+}
+
+.as-rocker-spike {
+    fill: var(--as-accent);
+    stroke-width: 1.2;
+}
+
+.as-rocker-tuning {
+    fill: var(--as-accent);
+}
+
+.as-rocker-pendant {
+    fill: #ff4d5e;
+    stroke: var(--as-dark);
+    stroke-width: 1;
+}
+
+.as-rocker-eye-cyan {
+    fill: #34e0d0;
+}
+
+.as-rocker-eye-purple {
+    fill: #a06bff;
+}
+
+.as-rocker-pupil {
+    fill: #14121c;
+}
+
+.as-rocker-brow {
+    fill: none;
+    stroke: var(--as-dark);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.as-rocker-teeth {
+    fill: #fff;
+    stroke: var(--as-dark);
+    stroke-width: 1.2;
+}
+
+.as-rocker-teeth-line {
+    fill: none;
+    stroke: var(--as-dark);
+    stroke-width: 0.7;
+}
+
+.as-rocker-bolt {
+    fill: var(--as-main);
+    filter: drop-shadow(0 0 5px var(--as-main));
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: as-bolt 0.24s steps(2, end) infinite alternate;
+}
+
+.as-rocker-guitar-group {
+    transform-box: fill-box;
+    transform-origin: 30% 70%;
+    transition: transform 0.09s ease-out;
+}
+
+.as-rocker-string {
+    fill: none;
+    stroke: var(--as-accent);
+    stroke-width: 0.8;
+    opacity: 0.9;
+}
+
+.as-rocker-guitar-bolt {
+    fill: var(--as-accent);
+    opacity: 0.8;
+}
+
 @keyframes as-bob {
     from { transform: translateY(0); }
     to { transform: translateY(calc(-1 * var(--as-jump, 4px))); }
@@ -489,6 +631,11 @@
 @keyframes as-claude-mouth {
     from { transform: scaleY(0.9); }
     to { transform: scaleY(1.12); }
+}
+
+@keyframes as-bolt {
+    from { transform: scale(0.96); }
+    to { transform: scale(1.04); }
 }
 
 @keyframes as-squash {

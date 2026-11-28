@@ -14,7 +14,7 @@ export const settings = defineAddonSettings([
                 type: SettingType.SELECT,
                 name: 'Персонаж',
                 description:
-                    'Кого показывать: всех сразу (в одну строку перенесётся при нехватке места) или одного — кота, робота, динозавра, Claude Code, Among Us, крипера, призрака, панду, утку, пингвина, пчелу или гриб.',
+                    'Кого показывать: всех сразу (в одну строку перенесётся при нехватке места) или одного — кота, робота, динозавра, Claude Code, Among Us, крипера, призрака, панду, утку, пингвина, пчелу, гриб или рокера с гитарой.',
                 default: 'all',
                 options: [
                     { value: 'all', label: 'Все персонажи' },
@@ -30,6 +30,7 @@ export const settings = defineAddonSettings([
                     { value: 'penguin', label: 'Пингвин' },
                     { value: 'bee', label: 'Пчела' },
                     { value: 'mushroom', label: 'Гриб' },
+                    { value: 'rocker', label: 'Рокер' },
                 ],
             },
             intensity: {

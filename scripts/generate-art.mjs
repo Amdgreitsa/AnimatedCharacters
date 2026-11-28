@@ -142,9 +142,39 @@ const characters = {
         <circle cx="38" cy="44" r="7" fill="#fff3e0" /><circle cx="62" cy="41" r="8" fill="#fff3e0" /><circle cx="73" cy="56" r="5" fill="#fff3e0" />
         <circle cx="45" cy="76" r="3" fill="${ink}" /><circle cx="55" cy="76" r="3" fill="${ink}" />
         <path d="M47 84q3 3 6 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" />`,
+    rocker: `
+        <g opacity="0.8" filter="url(#glow)">
+            <path d="M18 12l10-12-2 10 10-5-6 10 10 3-13 6 5 8-13-7-5 10-2-13-10 2 9-10z" fill="#a855f7" />
+            <path d="M82 14l-7-10 1 8-8-3 5 8-7 2 10 5-3 7 9-6 4 7 2-10 7 1-7-7z" fill="#a855f7" />
+        </g>
+        <path d="M42 66v20M58 66v20" stroke="#1b1726" stroke-width="9" stroke-linecap="round" />
+        <path d="M35 56h30l5 26H30z" fill="#1b1726" stroke="${ink}" stroke-width="2" />
+        <path d="M35 56c-10 2-14 8-13 18 0 6 3 11 8 13l8-8-3-13z" fill="#a855f7" stroke="${ink}" stroke-width="2" />
+        <path d="M26 62l7 2-6 5zM25 71l7 1-6 5zM27 80l7-2-4 6z" fill="#ece9f5" stroke="${ink}" stroke-width="1" />
+        <ellipse cx="50" cy="40" rx="25" ry="27" fill="#f2c6b4" stroke="${ink}" stroke-width="2" />
+        <path d="M25 34c-1-15 9-25 25-25s26 10 25 26l-6-8-5 9-7-12-6 12-8-14-6 15-7-10-6 12z" fill="#ece9f5" stroke="${ink}" stroke-width="2" stroke-linejoin="round" />
+        <path d="M36 18l12-7-4 11-8 5z" fill="#1b1726" />
+        <ellipse cx="41" cy="41" rx="6" ry="7" fill="#fff" stroke="${ink}" stroke-width="1.5" />
+        <ellipse cx="59" cy="41" rx="6" ry="7" fill="#fff" stroke="${ink}" stroke-width="1.5" />
+        <circle cx="42" cy="42" r="3.5" fill="#34e0d0" /><circle cx="58" cy="42" r="3.5" fill="#a06bff" />
+        <circle cx="42" cy="42" r="1.8" fill="${ink}" /><circle cx="58" cy="42" r="1.8" fill="${ink}" />
+        <path d="M35 31l10-3M55 28l10 3" stroke="${ink}" stroke-width="2.5" stroke-linecap="round" />
+        <rect x="38" y="55" width="24" height="7" rx="2" fill="#fff" stroke="${ink}" stroke-width="1.2" />
+        <path d="M45 55v7M52 55v7" stroke="${ink}" stroke-width="0.8" />
+        <path d="M40 60q10 6 20 0l2 5q-12 7-24 0z" fill="#ece9f5" stroke="${ink}" stroke-width="1.5" />
+        <circle cx="50" cy="68" r="2.5" fill="#ff4d5e" stroke="${ink}" stroke-width="1" />
+        <g transform="translate(24 78) rotate(-38)">
+            <path d="M-3 0c0-10 7-15 17-15 8 0 12 4 15 8l46-2v10l-46-2c-3 5-7 9-15 9C4 15-3 10-3 0z" fill="#a855f7" stroke="${ink}" stroke-width="2" />
+            <path d="M29-5h48v10H29z" fill="#1b1726" stroke="${ink}" stroke-width="1.5" />
+            <path d="M77-8l8-3 2 5-3 2 3 2-2 5-8-3z" fill="#a855f7" stroke="${ink}" stroke-width="1.5" />
+            <path d="M10-5h66M10-1h66M10 3h66" stroke="#ece9f5" stroke-width="0.8" />
+            <path d="M6-10l9 5-5 2 8 6-11-5 3-2z" fill="#ece9f5" />
+        </g>
+        <ellipse cx="36" cy="74" rx="6" ry="4" fill="#f2c6b4" stroke="${ink}" stroke-width="2" />
+        <ellipse cx="72" cy="51" rx="6" ry="4" fill="#f2c6b4" stroke="${ink}" stroke-width="2" />`,
 }
 
-const order = ['cat', 'robot', 'dino', 'claude', 'among', 'creeper', 'ghost', 'panda', 'duck', 'penguin', 'bee', 'mushroom']
+const order = ['cat', 'robot', 'dino', 'claude', 'among', 'creeper', 'ghost', 'panda', 'duck', 'penguin', 'bee', 'mushroom', 'rocker']
 const place = (name, x, y, scale, rotation = 0) =>
     `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${scale})">${characters[name]}</g>`
 
@@ -191,8 +221,9 @@ ${note(830, 260, 1.5, teal)}
 const bannerWidth = 2150
 const bannerHeight = 550
 const bannerChars = [
-    ['cat', 95], ['robot', 265], ['dino', 435], ['claude', 605], ['among', 775], ['creeper', 945],
-    ['ghost', 1115], ['panda', 1285], ['duck', 1455], ['penguin', 1625], ['bee', 1795], ['mushroom', 1965],
+    ['cat', 75], ['robot', 233], ['dino', 391], ['claude', 549], ['among', 707], ['creeper', 865],
+    ['ghost', 1023], ['panda', 1181], ['duck', 1339], ['penguin', 1497], ['bee', 1655], ['mushroom', 1813],
+    ['rocker', 1971],
 ]
 const banner = svg(
     bannerWidth,

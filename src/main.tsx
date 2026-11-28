@@ -197,6 +197,7 @@ function CharactersOverlay({ api }: AddonComponentProps) {
             'penguin',
             'bee',
             'mushroom',
+            'rocker',
         ]
         : [layout.characterType]
 

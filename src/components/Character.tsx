@@ -13,6 +13,7 @@ export type CharacterKind =
     | 'penguin'
     | 'bee'
     | 'mushroom'
+    | 'rocker'
 
 export type AudioLevels = {
     readonly energy: number
@@ -87,6 +88,7 @@ export function Character({ kind, levels, index, accentColor, whiteFlash }: Char
     const mouthPulse = playing ? clamp(beat * 0.6 + bass * 0.5 + mid * 0.2, 0, 1) : 0
     const claudeMouth = 0.3 + mouthPulse * 0.42
     const claudeMouthRx = claudeExcited ? 2.25 + mouthPulse * 0.15 : 1.7 + mouthPulse * 0.1
+    const rockerStrum = playing ? clamp(beat * 0.7 + bass * 0.5, 0, 1) : 0
 
     const coverVars = (accentColor
         ? {
@@ -308,6 +310,62 @@ export function Character({ kind, levels, index, accentColor, whiteFlash }: Char
                         <circle className="as-eye" cx="67" cy="84" r="4" style={{ transform: `scale(${eyeScale})` }} />
                         <ellipse className="as-mouth" cx="60" cy="96" rx="5" ry={mouthHeight} />
                         <path className="as-dino-leg" d="M50 106v11M70 106v11" />
+                    </g>
+                )}
+
+                {kind === 'rocker' && (
+                    <g>
+                        <g className="as-rocker-bolt" style={{ opacity: 0.18 + flash * 0.82 }}>
+                            <path d="M26 18l12-15-2 12 12-6-7 12 12 4-16 8 6 10-16-9-6 12-2-16-12 2 11-12z" />
+                            <path d="M94 20l-8-12 1 10-10-4 6 10-9 3 13 6-4 8 11-7 5 9 2-13 9 1-9-9z" />
+                        </g>
+
+                        <path className="as-rocker-leg" d="M50 104v17M70 104v17" />
+                        <path className="as-rocker-shirt" d="M42 72h36l6 34H36z" />
+                        <path className="as-rocker-jacket" d="M42 72c-12 2-17 10-16 22 0 8 4 14 10 16l10-10-4-16z" />
+                        <path className="as-rocker-spike" d="M28 78l8 2-7 6zM27 88l8 1-7 6zM29 98l8-2-5 7z" />
+
+                        <ellipse className="as-rocker-skin" cx="34" cy="50" rx="4" ry="7" />
+                        <ellipse className="as-rocker-skin" cx="86" cy="50" rx="4" ry="7" />
+                        <path className="as-rocker-jacket-limb" d="M42 80c-11 2-14 8-8 14" />
+                        <path className="as-rocker-limb" d="M78 78c8-6 10-14 6-21" />
+
+                        <ellipse className="as-rocker-skin" cx="60" cy="48" rx="28" ry="30" />
+                        <path className="as-rocker-hair" d="M31 40c-1-17 10-28 29-28s31 11 30 29l-7-9-6 10-8-13-7 13-9-15-7 17-8-11-7 13z" />
+                        <path className="as-rocker-hair-dark" d="M43 21l14-8-5 12-9 6z" />
+
+                        <ellipse className="as-eye-white" cx="49" cy="49" rx="7" ry="8" style={{ transform: `scaleY(${eyeScale})` }} />
+                        <ellipse className="as-eye-white" cx="71" cy="49" rx="7" ry="8" style={{ transform: `scaleY(${eyeScale})` }} />
+                        <circle className="as-rocker-eye-cyan" cx="50" cy="50" r="4.2" />
+                        <circle className="as-rocker-eye-purple" cx="72" cy="50" r="4.2" />
+                        <circle className="as-rocker-pupil" cx="50" cy="50" r="2.2" />
+                        <circle className="as-rocker-pupil" cx="72" cy="50" r="2.2" />
+                        <path className="as-rocker-brow" d="M42 38l12-3M66 35l12 3" />
+
+                        <rect className="as-rocker-teeth" x="46" y="66" width="28" height={5 + mouthHeight * 0.4} rx="2" />
+                        <path className="as-rocker-teeth-line" d="M53 66v9M60 66v9M67 66v9" />
+
+                        <path className="as-rocker-spike" d="M48 72q12 8 24 0l2 6q-14 9-28 0z" />
+                        <path className="as-rocker-spike" d="M52 74l3-5 3 5zM60 76l3-5 3 5zM68 74l3-5 3 5z" />
+                        <circle className="as-rocker-pendant" cx="60" cy="82" r="3" />
+
+                        <g className="as-rocker-guitar-group" style={{ transform: `rotate(${-4 + rockerStrum * 10}deg)` }}>
+                            <g transform="translate(28 98) rotate(-38)">
+                                <path className="as-rocker-guitar" d="M-4 0c0-12 8-18 20-18 9 0 14 4 18 10l56-2v12l-56-2c-4 6-9 10-18 10C4 18-4 12-4 0z" />
+                                <path className="as-rocker-guitar-neck" d="M34 -6h56v12H34z" />
+                                <path className="as-rocker-guitar" d="M90 -9l10-4 2 6-4 3 4 3-2 6-10-4z" />
+                                <circle className="as-rocker-tuning" cx="94" cy="-10" r="1.6" />
+                                <circle className="as-rocker-tuning" cx="99" cy="-7" r="1.6" />
+                                <circle className="as-rocker-tuning" cx="94" cy="6" r="1.6" />
+                                <circle className="as-rocker-tuning" cx="99" cy="9" r="1.6" />
+                                <path className="as-rocker-string" d="M12 -6h78M12 -2h78M12 2h78M12 6h78" />
+                                <path className="as-rocker-guitar-bolt" d="M7 -12l11 6-6 2 10 8-14-6 4-3z" />
+                            </g>
+                        </g>
+
+                        <ellipse className="as-rocker-skin" cx="43" cy="88" rx="7" ry="5" />
+                        <ellipse className="as-rocker-skin" cx="82" cy="56" rx="7" ry="5" />
+                        <path className="as-rocker-spike" d="M77 62l8-6 4 5-9 7zM76 58l5-6 3 4zM84 52l5-5 3 5z" />
                     </g>
                 )}
             </svg>

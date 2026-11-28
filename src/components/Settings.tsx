@@ -21,6 +21,7 @@ export type Layout = {
         | 'penguin'
         | 'bee'
         | 'mushroom'
+        | 'rocker'
     intensity: number
     useCoverColor: boolean
     whiteFlash: boolean
@@ -45,6 +46,7 @@ const CHARACTER_TYPES: Layout['characterType'][] = [
     'penguin',
     'bee',
     'mushroom',
+    'rocker',
 ]
 
 const isNumber = (value: unknown, min: number, max: number): value is number =>
@@ -218,6 +220,7 @@ function QuickSettingsModal({ initial, onApply, onCancel }: QuickSettingsModalPr
                     <option value="penguin">Пингвин</option>
                     <option value="bee">Пчела</option>
                     <option value="mushroom">Гриб</option>
+                    <option value="rocker">Рокер</option>
                 </select>
             </label>
 
